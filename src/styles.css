@@ -1,0 +1,297 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --font-display: "Prata", "Old Standard TT", serif;
+  --font-body: "Jost", "Montserrat", sans-serif;
+  --font-heading: "Old Standard TT", serif;
+}
+
+:root {
+  --radius: 0px;
+  --background: oklch(0.17 0.004 60);
+  --foreground: oklch(0.96 0.004 90);
+  --card: oklch(0.21 0.005 60);
+  --card-foreground: oklch(0.96 0.004 90);
+  --popover: oklch(0.21 0.005 60);
+  --popover-foreground: oklch(0.96 0.004 90);
+  --primary: oklch(0.78 0.08 68);
+  --primary-foreground: oklch(0.18 0.01 60);
+  --secondary: oklch(0.26 0.006 60);
+  --secondary-foreground: oklch(0.96 0.004 90);
+  --muted: oklch(0.26 0.006 60);
+  --muted-foreground: oklch(0.72 0.008 70);
+  --accent: oklch(0.78 0.08 68);
+  --accent-foreground: oklch(0.18 0.01 60);
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.32 0.006 60);
+  --input: oklch(0.32 0.006 60);
+  --ring: oklch(0.78 0.08 68);
+  --gold: oklch(0.78 0.08 68);
+  --gold-soft: oklch(0.86 0.05 72);
+  --surface: oklch(0.17 0.004 60);
+  --surface-2: oklch(0.14 0.004 60);
+}
+
+.dark {
+  --background: oklch(0.17 0.004 60);
+  --foreground: oklch(0.96 0.004 90);
+}
+
+.light {
+  --background: oklch(0.98 0.004 90);
+  --foreground: oklch(0.2 0.008 60);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.008 60);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.008 60);
+  --primary: oklch(0.58 0.09 65);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.94 0.006 80);
+  --secondary-foreground: oklch(0.2 0.008 60);
+  --muted: oklch(0.94 0.006 80);
+  --muted-foreground: oklch(0.46 0.01 70);
+  --accent: oklch(0.58 0.09 65);
+  --accent-foreground: oklch(0.99 0 0);
+  --border: oklch(0.88 0.007 80);
+  --input: oklch(0.88 0.007 80);
+  --ring: oklch(0.58 0.09 65);
+  --gold: oklch(0.58 0.09 65);
+  --gold-soft: oklch(0.68 0.08 70);
+  --surface: oklch(0.99 0.003 90);
+  --surface-2: oklch(0.95 0.005 85);
+}
+
+.light [data-brand-logo] {
+  filter: invert(1) brightness(0.85) contrast(1.1);
+}
+
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+  }
+
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+}
+
+
+@utility eyebrow {
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+@utility btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    100deg,
+    oklch(0.72 0.08 62),
+    oklch(0.86 0.06 78),
+    oklch(0.74 0.08 64)
+  );
+  color: oklch(0.2 0.01 60);
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.75rem;
+  transition:
+    filter 0.3s ease,
+    transform 0.3s ease;
+
+  &:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+}
+
+@utility reveal-up {
+  animation: reveal-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes popup-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes logo-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.9);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes gold-sheen {
+  0% {
+    background-position: -160% 0;
+  }
+  100% {
+    background-position: 260% 0;
+  }
+}
+
+@keyframes field-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility popup-in {
+  animation: popup-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@utility backdrop-in {
+  animation: backdrop-in 0.4s ease-out both;
+}
+
+@utility logo-in {
+  animation: logo-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@utility field-in {
+  animation: field-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@utility gold-sheen {
+  background-image: linear-gradient(
+    100deg,
+    transparent 20%,
+    color-mix(in oklab, var(--gold) 70%, transparent) 45%,
+    color-mix(in oklab, var(--gold-soft) 90%, transparent) 50%,
+    color-mix(in oklab, var(--gold) 70%, transparent) 55%,
+    transparent 80%
+  );
+  background-size: 200% 100%;
+  animation: gold-sheen 3.2s ease-in-out infinite;
+}
+
+/* Sections layered over dark imagery keep light-on-dark text in both themes */
+.light .over-media {
+  --foreground: oklch(0.97 0.004 90);
+  --muted-foreground: oklch(0.85 0.006 80);
+  --gold: oklch(0.82 0.09 72);
+  --gold-soft: oklch(0.9 0.06 78);
+  --border: oklch(0.5 0.01 70);
+  color: var(--foreground);
+}
